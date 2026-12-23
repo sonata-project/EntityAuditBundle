@@ -28,7 +28,7 @@ class SimpleDiff
      * @param array<int, string> $old
      * @param array<int, string> $new
      *
-     * @return string[]|array<int, array{d: array<int, string>, i: array<int, string>}>
+     * @return list<string|array{d: array<int, string>, i: array<int, string>}>
      */
     public function diff(array $old, array $new)
     {
