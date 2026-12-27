@@ -1021,7 +1021,7 @@ class AuditReader
                     $values = [$revision];
                     foreach (self::getRelationToSourceKeyColumns($assoc) as $sourceKeyJoinColumn => $sourceKeyColumn) {
                         $whereId[] = "{$sourceKeyJoinColumn} = ?";
-                        $values[] = $classMetadata->getFieldValue($entity, 'id');
+                        $values[] = $classMetadata->getFieldValue($entity, $classMetadata->getFieldForColumn($sourceKeyColumn));
                     }
 
                     $whereSQL = implode(' AND ', $whereId);
@@ -1106,7 +1106,7 @@ class AuditReader
                         )) {
                         foreach ($targetAssoc['relationToTargetKeyColumns'] as $targetKeyJoinColumn => $targetKeyColumn) {
                             $whereId[] = "{$targetKeyJoinColumn} = ?";
-                            $values[] = $classMetadata->getFieldValue($entity, 'id');
+                            $values[] = $classMetadata->getFieldValue($entity, $classMetadata->getFieldForColumn($targetKeyColumn));
                         }
 
                         $whereSQL = implode(' AND ', $whereId);
